@@ -1,0 +1,30 @@
+{
+  "name": "MY 2027: The Year of Becoming",
+  "short_name": "MY 2027",
+  "description": "Romanticize your routine. Build your dreams. Become her.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF9F5",
+  "theme_color": "#FBE4EA",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Daily Widget",
+      "short_name": "Widget",
+      "url": "/widget",
+      "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "2027 Planner",
+      "short_name": "Planner",
+      "url": "/planner",
+      "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    }
+  ]
+}

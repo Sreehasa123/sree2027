@@ -1,0 +1,305 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #FFF9F5;
+  --bg-surface: #FFFFFF;
+  --bg-paper: #FFFCF9;
+  --bg-paper-alt: #FAF3EB;
+  --bg-pink: #FBE4EA;
+  --bg-blush: #F4B8C8;
+  --bg-lilac: #D9CCF1;
+  --accent-cherry: #B3163B;
+  --accent-rose: #B76E79;
+  --accent-gold: #C99672;
+  --text-plum: #3A2432;
+  --text-muted: #765668;
+  --border-soft: rgba(183, 110, 121, 0.22);
+  --border-hairline: rgba(183, 110, 121, 0.14);
+  --shadow-soft:
+    0 1px 2px rgba(58, 36, 50, 0.04),
+    0 10px 26px -10px rgba(58, 36, 50, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --shadow-book:
+    0 2px 4px rgba(58, 36, 50, 0.06),
+    0 20px 44px -14px rgba(58, 36, 50, 0.18),
+    0 34px 64px -24px rgba(179, 22, 59, 0.10);
+  --shadow-polaroid:
+    0 2px 6px rgba(58, 36, 50, 0.08),
+    0 14px 28px -10px rgba(58, 36, 50, 0.18);
+  --paper-line: rgba(183, 110, 121, 0.13);
+  --paper-dot: rgba(183, 110, 121, 0.22);
+  --desk-glow: radial-gradient(circle at 18% 12%, rgba(251, 228, 234, 0.55), transparent 46%),
+               radial-gradient(circle at 86% 22%, rgba(217, 204, 241, 0.35), transparent 42%),
+               radial-gradient(circle at 50% 90%, rgba(244, 184, 200, 0.22), transparent 50%);
+}
+
+[data-theme="soft-dark"] {
+  --bg-canvas: #1B141A;
+  --bg-surface: #261C24;
+  --bg-paper: #2A1F28;
+  --bg-paper-alt: #231921;
+  --bg-pink: #32222E;
+  --bg-blush: #613547;
+  --bg-lilac: #42355C;
+  --accent-cherry: #E84A70;
+  --accent-rose: #D995A0;
+  --accent-gold: #D5A888;
+  --text-plum: #F9ECF2;
+  --text-muted: #CBB2BF;
+  --border-soft: rgba(217, 149, 160, 0.24);
+  --border-hairline: rgba(217, 149, 160, 0.12);
+  --shadow-soft:
+    0 2px 4px rgba(0, 0, 0, 0.24),
+    0 14px 36px -12px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-book:
+    0 4px 10px rgba(0, 0, 0, 0.35),
+    0 24px 52px -12px rgba(0, 0, 0, 0.65);
+  --shadow-polaroid:
+    0 4px 10px rgba(0, 0, 0, 0.35),
+    0 14px 28px -8px rgba(0, 0, 0, 0.55);
+  --paper-line: rgba(217, 149, 160, 0.13);
+  --paper-dot: rgba(217, 149, 160, 0.2);
+  --desk-glow: radial-gradient(circle at 18% 12%, rgba(97, 53, 71, 0.32), transparent 46%),
+               radial-gradient(circle at 86% 22%, rgba(66, 53, 92, 0.28), transparent 42%);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    background-image: var(--desk-glow);
+    background-attachment: fixed;
+    color: var(--text-plum);
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: "Fraunces", Georgia, serif;
+  }
+
+  .font-handwritten {
+    font-family: "Caveat", cursive;
+  }
+}
+
+/* Tactile Paper & Stationery Surfaces */
+.editorial-card {
+  background-color: var(--bg-surface);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, transparent 100%);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  border-radius: 1.25rem;
+}
+
+.pink-editorial-card {
+  background-color: var(--bg-pink);
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.35) 0%, transparent 65%);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  border-radius: 1.25rem;
+}
+
+.paper-sheet {
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  border-radius: 1.25rem;
+  position: relative;
+}
+
+.dot-grid-paper {
+  background-color: var(--bg-paper);
+  background-image: radial-gradient(var(--paper-dot) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.ruled-paper {
+  background-color: var(--bg-paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    var(--paper-line) 27px,
+    var(--paper-line) 28px
+  );
+  background-position: 0 8px;
+}
+
+.linen-cover {
+  background-color: var(--bg-surface);
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(183, 110, 121, 0.028) 0px,
+      rgba(183, 110, 121, 0.028) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(183, 110, 121, 0.025) 0px,
+      rgba(183, 110, 121, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+.planner-hardcover {
+  background: linear-gradient(135deg, #F6D8E1 0%, #ECC5D3 48%, #E3D2EC 100%);
+  border: 1px solid rgba(183, 110, 121, 0.38);
+  box-shadow: var(--shadow-book);
+}
+
+[data-theme="soft-dark"] .planner-hardcover {
+  background: linear-gradient(135deg, #3A2533 0%, #2E1F2A 50%, #322742 100%);
+  border: 1px solid rgba(217, 149, 160, 0.28);
+}
+
+.book-gutter-left {
+  box-shadow: inset -18px 0 26px -18px rgba(58, 36, 50, 0.16);
+}
+
+.book-gutter-right {
+  box-shadow: inset 18px 0 26px -18px rgba(58, 36, 50, 0.16);
+}
+
+[data-theme="soft-dark"] .book-gutter-left {
+  box-shadow: inset -18px 0 28px -18px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="soft-dark"] .book-gutter-right {
+  box-shadow: inset 18px 0 28px -18px rgba(0, 0, 0, 0.55);
+}
+
+.rose-gold-foil {
+  background: linear-gradient(120deg, #A45C68 0%, #D49A89 45%, #B3163B 75%, #C99672 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.polaroid-frame {
+  background-color: var(--bg-surface);
+  padding: 0.75rem 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-polaroid);
+  position: relative;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.polaroid-frame:hover {
+  transform: rotate(0deg) translateY(-3px);
+}
+
+.washi-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 78px;
+  height: 22px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.22) 0px,
+      rgba(255, 255, 255, 0.22) 6px,
+      transparent 6px,
+      transparent 12px
+    ),
+    linear-gradient(90deg, rgba(244, 184, 200, 0.82), rgba(217, 204, 241, 0.82));
+  clip-path: polygon(
+    2% 0%, 98% 0%, 100% 18%, 97% 36%, 100% 56%, 98% 78%, 100% 100%,
+    0% 100%, 2% 76%, 0% 54%, 3% 34%, 0% 16%
+  );
+  box-shadow: 0 3px 8px rgba(58, 36, 50, 0.12);
+  pointer-events: none;
+  backdrop-filter: blur(2px);
+}
+
+.washi-tape-gingham {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(244, 184, 200, 0.55) 0px,
+      rgba(244, 184, 200, 0.55) 8px,
+      rgba(255, 249, 245, 0.65) 8px,
+      rgba(255, 249, 245, 0.65) 16px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(217, 204, 241, 0.45) 0px,
+      rgba(217, 204, 241, 0.45) 8px,
+      transparent 8px,
+      transparent 16px
+    );
+}
+
+.washi-tape-lilac {
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.45) 1.2px, transparent 1.2px),
+    linear-gradient(90deg, rgba(217, 204, 241, 0.84), rgba(244, 184, 200, 0.78));
+  background-size: 9px 9px, 100% 100%;
+}
+
+.washi-tape-gold {
+  background: linear-gradient(110deg, rgba(212, 154, 137, 0.78), rgba(249, 217, 198, 0.82), rgba(183, 110, 121, 0.72));
+}
+
+.sticky-note-fold {
+  position: relative;
+}
+
+.sticky-note-fold::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(135deg, rgba(58, 36, 50, 0.08) 50%, var(--bg-canvas) 50%);
+  border-top-left-radius: 4px;
+  pointer-events: none;
+}
+
+.soft-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.soft-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--border-soft);
+  border-radius: 9999px;
+}
+
+@keyframes gentle-shimmer {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.animate-shimmer-soft {
+  animation: gentle-shimmer 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
