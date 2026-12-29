@@ -7,3 +7,5 @@ dist-ssr
 *.tsbuildinfo
 .DS_Store
 src-tauri/target
+.vercel
+.env*
