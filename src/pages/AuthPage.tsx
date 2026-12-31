@@ -11,7 +11,7 @@ import {
 } from '../components/ui/EditorialPrimitives';
 
 export function AuthPage() {
-  const { configured, localTheme, setLocalTheme } = useApp();
+  const { configured, localTheme, setLocalTheme, enterLocalDeviceMode } = useApp();
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -20,7 +20,7 @@ export function AuthPage() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!supabase) return;
+    if (!supabase.auth) return;
     setSubmitting(true);
     setMessage(null);
 
@@ -228,6 +228,22 @@ export function AuthPage() {
                       ? 'Open My 2027 Planner'
                       : 'Create Private Space'}
                   </motion.button>
+
+                  <div className="relative flex items-center py-1">
+                    <div className="flex-grow border-t border-[var(--border-soft)]" />
+                    <span className="mx-2 text-[10px] font-medium text-[var(--text-muted)] uppercase">
+                      or
+                    </span>
+                    <div className="flex-grow border-t border-[var(--border-soft)]" />
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => void enterLocalDeviceMode()}
+                    className="w-full rounded-xl border border-[var(--border-soft)] bg-[var(--bg-pink)]/75 py-2.5 text-xs font-semibold text-[var(--text-plum)] transition hover:bg-[var(--bg-pink)]"
+                  >
+                    Open Directly on This PC (No Login)
+                  </button>
                 </form>
               )}
             </div>

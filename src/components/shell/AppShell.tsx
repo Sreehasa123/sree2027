@@ -25,6 +25,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const {
     profile,
     settings,
+    isLocalMode,
     localTheme,
     localDecorations,
     localReducedMotion,
@@ -258,6 +259,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
 
             <div className="flex shrink-0 items-center gap-2">
+              {isLocalMode && (
+                <NavLink
+                  to="/settings"
+                  title="Saved locally on this PC — click to manage backup or cloud sync"
+                  className="hidden items-center gap-1 rounded-full border border-[var(--border-soft)] bg-[var(--bg-pink)]/70 px-2.5 py-1 text-[10px] font-semibold text-[var(--accent-cherry)] sm:inline-flex"
+                >
+                  Saved on PC
+                </NavLink>
+              )}
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}

@@ -28,7 +28,7 @@ import { StylePreviewPage } from './pages/StylePreviewPage';
 import { DesktopWidgetPage } from './pages/DesktopWidgetPage';
 
 function AppRoutes() {
-  const { configured, loading, session } = useApp();
+  const { configured, loading, session, isLocalMode } = useApp();
 
   if (loading) {
     return (
@@ -43,7 +43,7 @@ function AppRoutes() {
     );
   }
 
-  if (!configured || !session) {
+  if ((!configured || !session) && !isLocalMode) {
     return (
       <Routes>
         <Route

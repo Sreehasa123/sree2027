@@ -32,7 +32,7 @@ const BACKUP_TABLES = [
 ] as const;
 
 export function SettingsPage() {
-  const { user, profile, settings, updateProfile, updateSettings, signOut, refreshUserData } = useApp();
+  const { user, isLocalMode, session, profile, settings, updateProfile, updateSettings, signOut, refreshUserData } = useApp();
 
   const [profileForm, setProfileForm] = useState<Partial<Profile>>({});
   const [settingsForm, setSettingsForm] = useState<Partial<UserSettings>>({});
@@ -338,8 +338,16 @@ export function SettingsPage() {
                   Backup & Restore
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">
-                  Signed in as <span className="font-medium text-[var(--text-plum)]">{user?.email}</span>.
-                  Export all 2027 & History tables as JSON or restore a previous backup.
+                  {isLocalMode && !session ? (
+                    <>
+                      Running in <span className="font-medium text-[var(--text-plum)]">On This PC (No Login)</span> mode — all plans, logs, and notes stay saved locally on your computer.
+                    </>
+                  ) : (
+                    <>
+                      Signed in as <span className="font-medium text-[var(--text-plum)]">{user?.email}</span>.
+                    </>
+                  )}{' '}
+                  Export all 2027 &amp; History tables as JSON or restore a previous backup.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3">
                   <button
@@ -360,6 +368,15 @@ export function SettingsPage() {
                       onChange={(e) => void handleRestoreBackup(e)}
                     />
                   </label>
+                  {isLocalMode && !session && (
+                    <button
+                      type="button"
+                      onClick={() => void signOut()}
+                      className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--accent-cherry)] shadow-sm transition hover:opacity-90"
+                    >
+                      <span>Switch to Supabase Cloud Login</span>
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
